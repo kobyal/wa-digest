@@ -1,0 +1,7 @@
+data/
+demo/wa.db
+demo/out/
+/categories.json
+reader/wa-reader
+__pycache__/
+.pytest_cache/
