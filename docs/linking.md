@@ -21,7 +21,8 @@ protocol. It is **not an official WhatsApp API**. Read "Risks" below before you 
 - It receives what any linked device receives: your groups and private chats, as they arrive.
 - It stores text, captions, sender name and time in `data/wa.db`. It never downloads photos, videos or voice notes.
 - Status updates, channels and broadcast lists are dropped.
-- It **sends nothing**: no messages, no read receipts (no blue ticks), no "online" presence. The code has no send path.
+- It **sends no messages**, no read receipts (no blue ticks) and no "online" presence. The code has no send path.
+  It does ask WhatsApp for group names, and the library acknowledges delivery like any linked device.
 
 ## Your keys
 
@@ -40,7 +41,7 @@ session file is. Then delete `data/session.db*`. The reader notices the logout a
 ## Risks
 
 - WhatsApp's terms don't cover third-party clients. Accounts that send spam through such clients get banned. A client
-  that only reads, sends no presence and makes no requests of its own is much quieter, but the risk is not zero.
+  that sends no messages, presence or read receipts, and only asks for group names, is much quieter, but the risk is not zero.
   Use it on your own account, at your own risk.
 - If WhatsApp changes the protocol, the reader stops (it exits with "client outdated") until whatsmeow is updated.
 - The digest step sends the exported text of the chosen chats to the LLM you configure (by default Claude through the

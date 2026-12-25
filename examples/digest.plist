@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- macOS: a digest every morning at 07:30. Copy to ~/Library/LaunchAgents/, fix the paths, then:
      launchctl load ~/Library/LaunchAgents/digest.plist
-     Linux/cron equivalent:  30 7 * * *  cd /path/to/wa-digest && python3 digest/run.py --hours 24 --voice -->
+     Linux/cron equivalent (cron doesn't see your shell exports, so set the voice here):
+     30 7 * * *  cd /path/to/wa-digest &amp;&amp; WA_DIGEST_TTS='espeak-ng -v he -w {out} {text}' WA_DIGEST_AUDIO_EXT=wav python3 digest/run.py --hours 24 --voice -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
