@@ -9,16 +9,17 @@ import subprocess
 import sys
 
 DEFAULT = "say -v Carmit -o {out} --file-format=m4af --data-format=aac {text}"
+DEFAULT_OTHER = "say -o {out} --file-format=m4af --data-format=aac {text}"  # the system voice, for --lang other than Hebrew
 
 
-def speak(digest_file, out_file):
+def speak(digest_file, out_file, lang="Hebrew"):
     text = open(digest_file, encoding="utf-8").read()
     spoken = text.split("\n---\n", 1)[1].strip() if "\n---\n" in text else text
     cmd = os.environ.get("WA_DIGEST_TTS")
     if not cmd:
         if sys.platform != "darwin":
             raise SystemExit("no TTS configured: set WA_DIGEST_TTS (see README, Settings), or run without --voice")
-        cmd = DEFAULT
+        cmd = DEFAULT if lang == "Hebrew" else DEFAULT_OTHER
     args = [a.replace("{text}", spoken).replace("{out}", out_file) for a in shlex.split(cmd)]
     subprocess.run(args, check=True)
     return out_file

@@ -51,6 +51,13 @@ python3 digest/fake_data.py demo/wa.db
 python3 digest/run.py --db demo/wa.db --categories demo/categories.json --hours 48 --out demo/out --voice
 ```
 
+The same demo in English (chats, digests and voice):
+
+```sh
+python3 digest/fake_data.py demo/wa.db --lang en
+python3 digest/run.py --db demo/wa.db --categories demo/categories_en.json --hours 48 --out demo/out_en --lang English --voice
+```
+
 You get `demo/out/<category>.md` (text) and an audio file per category (`.m4a` with macOS `say`, `.wav` with espeak-ng). Sample output:
 
 ```

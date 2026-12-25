@@ -1,0 +1,39 @@
+{
+ "categories": {
+  "family": {
+   "title": "Family, kindergarten and school",
+   "chats": {
+    "120363000000000101@g.us": "Daisy Kindergarten parents 🌼",
+    "120363000000000102@g.us": "Class 2B parents",
+    "120363000000000103@g.us": "Our home 🏠",
+    "120363000000000104@g.us": "Extended family",
+    "972500000001@s.whatsapp.net": "Dana 💛"
+   }
+  },
+  "home": {
+   "title": "Building and neighborhood",
+   "chats": {
+    "120363000000000201@g.us": "Rimon 12 building committee",
+    "120363000000000202@g.us": "Kramim neighborhood"
+   }
+  },
+  "interests": {
+   "title": "Interests",
+   "chats": {
+    "120363000000000301@g.us": "AI Builders IL",
+    "120363000000000302@g.us": "Park runners 🏃",
+    "120363000000000303@g.us": "Home Lab IL"
+   }
+  },
+  "work": {
+   "title": "Work",
+   "chats": {
+    "120363000000000401@g.us": "Acme · platform-team",
+    "120363000000000402@g.us": "Acme · on-call"
+   }
+  }
+ },
+ "skip": {
+  "120363000000000901@g.us": "bot-test"
+ }
+}
