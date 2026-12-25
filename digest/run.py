@@ -18,7 +18,7 @@ import time
 
 from export import export
 from speak import speak
-from summarize import summarize
+from summarize import DEFAULT_CMD, summarize
 
 p = argparse.ArgumentParser()
 p.add_argument("--db", default="data/wa.db")
@@ -81,7 +81,7 @@ for key, n in counts.items():
         continue
     md = os.path.join(a.out, f"{key}.md")
     print(f"== {key} ({n} messages)")
-    print(summarize(os.path.join(a.out, f"{key}.txt"), md, a.lang, os.environ.get("WA_DIGEST_LLM", "claude -p")))
+    print(summarize(os.path.join(a.out, f"{key}.txt"), md, a.lang, os.environ.get("WA_DIGEST_LLM", DEFAULT_CMD)))
     audio = None
     if a.voice and n:
         try:

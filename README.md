@@ -97,7 +97,8 @@ The run also prints `UNMAPPED ...` for a group that has messages but is in no ca
 | Env var | Default | What |
 |---|---|---|
 | `WA_DIGEST_DATA` | `./data` | where the reader keeps `session.db` and `wa.db` |
-| `WA_DIGEST_LLM` | `claude -p` | any command that reads a prompt on stdin and prints the answer |
+| `WA_DIGEST_LLM` | `claude -p --tools '' --strict-mcp-config` | any command that reads a prompt on stdin and prints the answer. Keep it tool-less: group messages are untrusted input |
+| `WA_DIGEST_USE_API_KEY` | unset | set to `1` to let an exported `ANTHROPIC_API_KEY` reach the summarizer (by default it's removed, so your claude.ai login is used) |
 | `WA_DIGEST_TTS` | macOS `say -v Carmit ...` (none on Linux) | any command with `{text}` and `{out}`, e.g. `espeak-ng -v he -w {out} {text}` |
 | `WA_DIGEST_AUDIO_EXT` | `m4a` | extension of the audio file (`wav` for espeak-ng) |
 
