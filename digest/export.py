@@ -31,7 +31,7 @@ def export(db, cats_file, out_dir, hours=24, now=None):
             total += len(rows)
             lines.append(f"\n## {name} ({len(rows)})")
             for ts, sender, me, text, media in rows:
-                who = "me" if me else (sender.split()[0] if sender else "?")
+                who = "me" if me else (" ".join(sender.split()) or "?")  # full name: two "Shay"s are two people
                 body = " ".join(text.split())[:400] or "[media]"
                 lines.append(f"{time.strftime('%a %d.%m %H:%M', time.localtime(ts))} {who}: {body}")
         with open(os.path.join(out_dir, f"{key}.txt"), "w", encoding="utf-8") as f:
