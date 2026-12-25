@@ -101,7 +101,8 @@ func openApp() (*App, error) {
 	cli := whatsmeow.NewClient(dev, logger.Sub("client"))
 	cli.EnableAutoReconnect = true
 	cli.InitialAutoReconnect = true
-	// Read-only: no SendPresence (the device never looks "online"), no MarkRead (no blue ticks).
+	// No SendPresence (the device never looks "online"), no MarkRead (no blue ticks). Sending is off unless
+	// WA_DIGEST_SEND_TO is set, and then only to that one chat (send.go).
 	cli.AutomaticMessageRerequestFromPhone = false
 	a.cli = cli
 	return a, nil
@@ -209,6 +210,7 @@ func (a *App) register(done chan<- string) {
 			a.handleHistory(ctx, evt)
 		case *events.Connected:
 			fmt.Println("connected")
+			a.startSender() // only with WA_DIGEST_SEND_TO set (send.go); otherwise nothing is ever sent
 		case *events.LoggedOut:
 			stop("logged out (device removed on the phone?): delete data/session.db and pair again")
 		case *events.StreamReplaced:

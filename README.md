@@ -12,8 +12,9 @@ phone ──linked device──▶ reader (Go, read-only) ──▶ wa.db (SQLit
                                                  TTS ──▶ voice note (.m4a)
 ```
 
-- **Read-only.** The reader links to your WhatsApp as a device (like WhatsApp Web) and only stores messages. It has no
-  send path, sends no read receipts and never shows you online.
+- **Read-only by default.** The reader links to your WhatsApp as a device (like WhatsApp Web) and only stores messages.
+  It has no send path, sends no read receipts and never shows you online. Opt-in: the digest can come back to one chat
+  you choose, with requests like `digest family today` ([docs/whatsapp.md](docs/whatsapp.md)).
 - **Merges groups.** The parents' group, the family chat and the weekly schedule are one story: "what do I need to do
   tomorrow". You put chats into categories and get one digest per category, with to-dos first.
 - **Local first.** Messages stay in a SQLite file on your machine. Only the export of the categories you run goes to
@@ -22,7 +23,7 @@ phone ──linked device──▶ reader (Go, read-only) ──▶ wa.db (SQLit
 
 ## How it works: the principles
 
-1. **Read, never write.** The reader is a linked device with no send path: no messages, no read receipts, no "online". If it can't send, it can't embarrass you.
+1. **Read, never write (by default).** The reader is a linked device with no send path: no messages, no read receipts, no "online". If it can't send, it can't embarrass you. Delivery to WhatsApp is an opt-in extra that can address one chat you choose ([docs/whatsapp.md](docs/whatsapp.md)).
 2. **Merge by area of life, not by group.** The parents' group, the family chat and the weekly schedule are one story. One digest per area puts the thing you have to do on the first line.
 3. **To-dos first, then threads, then links.** A digest you read in 30 seconds while making coffee.
 4. **Local first, honest about the cloud.** Messages stay in a SQLite file on your machine. Only the export of the categories you run goes to the LLM.
@@ -105,8 +106,8 @@ The digest format lives in [prompts/digest.md](prompts/digest.md): change the la
 ## Layout
 
 ```
-reader/     Go linked device: pair, run, groups (read-only)
-digest/     export.py, summarize.py, speak.py, run.py, fake_data.py
+reader/     Go linked device: pair, run, groups (read-only; opt-in sender in send.go)
+digest/     export.py, summarize.py, speak.py, run.py, listen.py (opt-in), fake_data.py
 prompts/    the digest prompt
 demo/       fictional categories (+ wa.db after fake_data.py)
 docs/       linking.md: how linking works, keys, risks
@@ -116,12 +117,13 @@ tests/      end-to-end test on fictional data (pytest)
 
 ## Where the digest arrives
 
-The reader can't send, on purpose. So today a digest is **files** (`data/digests/<date>/<category>.md` + an audio file) or an **answer in Claude Code** (`/digest`). The simplest safe way to have it on your phone: point `--out` at a folder your phone syncs (iCloud Drive, Google Drive, Dropbox) and open the `.md` / audio there.
+By default the reader can't send, on purpose. So a digest is **files** (`data/digests/<date>/<category>.md` + an audio file) or an **answer in Claude Code** (`/digest`). The simplest safe way to have it on your phone: copy the `.md` and audio files into a folder your phone syncs (iCloud Drive, Google Drive, Dropbox). Don't point `--out` itself there: it also keeps the raw export `.txt`, which is your messages.
+
+**Advanced, opt-in: get it in WhatsApp.** Once you trust it, the reader can send each digest (text, and the voice note) to one chat you choose: your own "Message yourself" chat, or a group you made for it. You can also ask from there: `digest family today`, `digest work 6`. Nothing else can be addressed, and it stays off unless you set `WA_DIGEST_SEND_TO`. See [docs/whatsapp.md](docs/whatsapp.md).
 
 ## Not built
 
 - Reading photos and voice notes (only captions are stored).
-- Sending the digest back to WhatsApp (for example to your own "Message yourself" chat). It would mean giving the reader a send path, even if only to your own number.
 
 ## Credits
 
