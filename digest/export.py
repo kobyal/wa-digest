@@ -2,7 +2,8 @@
 
 Usage: python3 digest/export.py <wa.db> <categories.json> <out_dir> [--hours 24]
 Writes <out_dir>/<category>.txt (one line per message, grouped by chat, oldest first)
-and prints any chat that has messages in the window but is in no category and not skipped.
+and prints any group that has messages in the window but is in no category and not skipped. Private chats are
+left out of that warning (a real phone has dozens); add the ones you want to a category.
 """
 import argparse
 import json
@@ -38,7 +39,8 @@ def export(db, cats_file, out_dir, hours=24, now=None):
         counts[key] = total
     known = set(conf.get("skip", {})) | {j for c in conf["categories"].values() for j in c["chats"]}
     unmapped = [(j, n) for j, n in con.execute(
-        "select chat_jid, count(*) from messages where ts>? group by chat_jid", (since,)) if j not in known]
+        "select chat_jid, count(*) from messages where ts>? and chat_jid like '%@g.us' group by chat_jid", (since,))
+        if j not in known]
     return counts, unmapped
 
 

@@ -21,7 +21,13 @@ def speak(digest_file, out_file, lang="Hebrew"):
             raise SystemExit("no TTS configured: set WA_DIGEST_TTS (see README, Settings), or run without --voice")
         cmd = DEFAULT if lang == "Hebrew" else DEFAULT_OTHER
     args = [a.replace("{text}", spoken).replace("{out}", out_file) for a in shlex.split(cmd)]
-    subprocess.run(args, check=True)
+    for attempt in (1, 2):  # macOS `say` sometimes hangs on a long text; a second try usually works
+        try:
+            subprocess.run(args, check=True, timeout=300)
+            break
+        except subprocess.TimeoutExpired:
+            if attempt == 2:
+                raise
     return out_file
 
 

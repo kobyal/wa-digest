@@ -26,7 +26,7 @@ phone ──linked device──▶ reader (Go, read-only) ──▶ wa.db (SQLit
 2. **Merge by area of life, not by group.** The parents' group, the family chat and the weekly schedule are one story. One digest per area puts the thing you have to do on the first line.
 3. **To-dos first, then threads, then links.** A digest you read in 30 seconds while making coffee.
 4. **Local first, honest about the cloud.** Messages stay in a SQLite file on your machine. Only the export of the categories you run goes to the LLM.
-5. **Nothing slips by silently.** Every run reports chats that have messages but sit in no category (`UNMAPPED`), and the prompt keeps an "Opportunities" section and an "Everything else" line, even when they're empty.
+5. **Nothing slips by silently.** Every run reports groups that have messages but sit in no category (`UNMAPPED`), and the prompt keeps an "Opportunities" section and an "Everything else" line, even when they're empty.
 
 ## Prerequisites (from a machine with nothing installed)
 
@@ -69,7 +69,7 @@ You get `demo/out/<category>.md` (text) and an audio file per category (`.m4a` w
 ...
 ```
 
-The run also prints `UNMAPPED ...` for a chat that has messages but is in no category, so a new group never slips by.
+The run also prints `UNMAPPED ...` for a group that has messages but is in no category, so a new group never slips by. Private chats are left out of that warning; add the ones you want to a category.
 
 ## Use it on your own WhatsApp
 

@@ -33,5 +33,8 @@ for key, n in counts.items():
     print(f"== {key} ({n} messages)")
     print(summarize(os.path.join(a.out, f"{key}.txt"), md, a.lang, os.environ.get("WA_DIGEST_LLM", "claude -p")))
     if a.voice and n:
-        print("voice:", speak(md, os.path.join(a.out, f"{key}.{os.environ.get('WA_DIGEST_AUDIO_EXT', 'm4a')}"), a.lang))
+        try:
+            print("voice:", speak(md, os.path.join(a.out, f"{key}.{os.environ.get('WA_DIGEST_AUDIO_EXT', 'm4a')}"), a.lang))
+        except Exception as e:  # a stuck or missing voice must not cost the other categories their digest
+            print(f"voice failed for {key}: {e}")
 print("saved in", a.out)
